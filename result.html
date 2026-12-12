@@ -1,0 +1,467 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ResumeIQ - Analysis Results</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6fb;
+            color: #263044;
+            padding: 25px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #192d59, #5145b8);
+            color: white;
+            padding: 35px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            color: #e0e5ff;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            margin-bottom: 20px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.04);
+            page-break-inside: avoid;
+            break-inside: avoid;
+        }
+
+        h2 {
+            color: #5145b8;
+            font-size: 21px;
+            margin-bottom: 20px;
+        }
+
+        .score-section {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .score {
+            font-size: 42px;
+            font-weight: bold;
+            color: #5145b8;
+        }
+
+        .progress-bg {
+            width: 100%;
+            height: 13px;
+            background: #e9e8f5;
+            border-radius: 20px;
+            margin-top: 15px;
+            overflow: hidden;
+        }
+
+        .progress {
+            height: 100%;
+            background: linear-gradient(90deg, #5145b8, #8b7cf6);
+            border-radius: 20px;
+        }
+
+        .score-info {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+        }
+
+        .detail-box {
+            background: #f7f7fc;
+            padding: 18px;
+            border-radius: 10px;
+            overflow-wrap: anywhere;
+        }
+
+        .detail-box span {
+            display: block;
+            color: #777;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .detail-box strong {
+            color: #263044;
+            font-size: 15px;
+        }
+
+        .skill-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .skill {
+            display: inline-block;
+            background: #efedff;
+            color: #5145b8;
+            padding: 9px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .missing {
+            background: #fff2e8;
+            color: #bd6526;
+        }
+
+        ul {
+            padding-left: 22px;
+            line-height: 2;
+        }
+
+        li {
+            margin-bottom: 5px;
+        }
+
+        .suggestion {
+            background: #f5f3ff;
+            border-left: 4px solid #5145b8;
+            padding: 15px;
+            border-radius: 7px;
+            margin-bottom: 12px;
+            line-height: 1.6;
+        }
+
+        .tip {
+            background: #eef7ff;
+            border-left: 4px solid #2585c7;
+            padding: 15px;
+            border-radius: 7px;
+            margin-bottom: 12px;
+            line-height: 1.6;
+        }
+
+        .extracted-text {
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            line-height: 1.7;
+            font-size: 14px;
+            background: #f7f8fc;
+            padding: 18px;
+            border-radius: 9px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .buttons {
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        button, .back-button {
+            display: inline-block;
+            padding: 13px 24px;
+            border: none;
+            border-radius: 8px;
+            background: #5145b8;
+            color: white;
+            font-size: 15px;
+            cursor: pointer;
+            text-decoration: none;
+            margin: 6px;
+        }
+
+        button:hover, .back-button:hover {
+            background: #39318e;
+        }
+
+        .footer {
+            text-align: center;
+            color: #888;
+            padding: 20px;
+            font-size: 13px;
+        }
+
+        @media(max-width:600px) {
+            body {
+                padding: 12px;
+            }
+
+            .header {
+                padding: 25px;
+            }
+
+            .header h1 {
+                font-size: 26px;
+            }
+
+            .card {
+                padding: 18px;
+            }
+
+            .score {
+                font-size: 35px;
+            }
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+
+            .container {
+                max-width: 100%;
+            }
+
+            .buttons {
+                display: none;
+            }
+
+            .card {
+                box-shadow: none;
+                border: 1px solid #eee;
+            }
+
+            .header {
+                print-color-adjust: exact;
+                -webkit-print-color-adjust: exact;
+            }
+
+            .skill, .progress, .suggestion, .tip {
+                print-color-adjust: exact;
+                -webkit-print-color-adjust: exact;
+            }
+
+            .extracted-text {
+                max-height: none;
+                overflow: visible;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Header -->
+    <div class="header">
+        <h1>ResumeIQ</h1>
+        <p>Smart Resume Analysis and Career Insights</p>
+    </div>
+
+    <!-- Report -->
+    <div class="card">
+        <h2>Resume Analysis Report</h2>
+
+        <p><strong>File Name:</strong> {{ filename }}</p>
+
+        <p style="margin-top:12px;">
+            Your resume has been analyzed successfully!
+        </p>
+    </div>
+
+    <!-- Score -->
+    <div class="card">
+        <h2>Resume Score</h2>
+
+        <div class="score-section">
+            <div class="score">
+                {{ result.score }} / 100
+            </div>
+
+            <div class="score-info">
+                <p>Overall Resume Score</p>
+
+                <div class="progress-bg">
+                    <div class="progress"
+                         style="width: {{ result.score }}%;">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <p style="margin-top:15px;color:#777;">
+            Score calculated using basic resume analysis rules.
+        </p>
+    </div>
+
+    <!-- Personal Information -->
+    <div class="card">
+        <h2>Personal Information</h2>
+
+        <div class="details-grid">
+
+            <div class="detail-box">
+                <span>Full Name</span>
+                <strong>{{ result.name }}</strong>
+            </div>
+
+            <div class="detail-box">
+                <span>Email Address</span>
+                <strong>{{ result.email }}</strong>
+            </div>
+
+            <div class="detail-box">
+                <span>Phone Number</span>
+                <strong>{{ result.phone }}</strong>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Technical Skills -->
+    <div class="card">
+        <h2>Technical Skills</h2>
+
+        <div class="skill-list">
+            {% for skill in result.technical_skills %}
+                <span class="skill">{{ skill }}</span>
+            {% else %}
+                <p>No technical skills found.</p>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Soft Skills -->
+    <div class="card">
+        <h2>Soft Skills</h2>
+
+        <div class="skill-list">
+            {% for skill in result.soft_skills %}
+                <span class="skill">{{ skill }}</span>
+            {% else %}
+                <p>No soft skills found.</p>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Education -->
+    <div class="card">
+        <h2>Education Details</h2>
+
+        <ul>
+            {% for item in result.education %}
+                <li>{{ item }}</li>
+            {% else %}
+                <li>No education details found.</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <!-- Job Roles -->
+    <div class="card">
+        <h2>Suggested Job Roles</h2>
+
+        <ul>
+            {% for role in result.job_roles %}
+                <li>{{ role }}</li>
+            {% else %}
+                <li>No job roles available.</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <!-- Missing Skills -->
+    <div class="card">
+        <h2>Missing Skills</h2>
+
+        <div class="skill-list">
+            {% for skill in result.missing_skills %}
+                <span class="skill missing">{{ skill }}</span>
+            {% else %}
+                <p>No recommended skills missing.</p>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Missing Sections -->
+    <div class="card">
+        <h2>Missing Resume Sections</h2>
+
+        <ul>
+            {% for section in result.missing_sections %}
+                <li>{{ section }}</li>
+            {% else %}
+                <li>All recommended sections are present.</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <!-- Suggestions -->
+    <div class="card">
+        <h2>Resume Improvement Suggestions</h2>
+
+        {% for suggestion in result.suggestions %}
+            <div class="suggestion">
+                {{ suggestion }}
+            </div>
+        {% else %}
+            <p>No suggestions available.</p>
+        {% endfor %}
+    </div>
+
+    <!-- Tips -->
+    <div class="card">
+        <h2>Professional Resume Tips</h2>
+
+        {% for tip in result.tips %}
+            <div class="tip">
+                {{ tip }}
+            </div>
+        {% endfor %}
+    </div>
+
+    <!-- Extracted Text -->
+    <div class="card">
+        <h2>Extracted Resume Text</h2>
+
+        <div class="extracted-text">{{ resume_text }}</div>
+    </div>
+
+    <!-- Buttons -->
+    <div class="buttons">
+
+        <button onclick="window.print()">
+            Download PDF
+        </button>
+
+        <a href="/" class="back-button">
+            Analyze Another Resume
+        </a>
+
+    </div>
+
+    <div class="footer">
+        ResumeIQ | Smart Resume Analysis System
+    </div>
+
+</div>
+
+</body>
+</html>

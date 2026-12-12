@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ResumeIQ - Smart Resume Analysis</title>
+
+    <!-- CSS Connection -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <!-- JavaScript Connection -->
+    <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <h1>ResumeIQ</h1>
+
+        <nav>
+            <a href="/">Home</a>
+            <a href="#features">Features</a>
+            <a href="#upload">Upload Resume</a>
+        </nav>
+    </header>
+
+    <!-- Homepage -->
+    <section class="hero">
+
+        <h2>Build Your Career with ResumeIQ</h2>
+
+        <p>
+            Analyze your resume and discover suitable job opportunities.
+            Make your career journey smarter and easier.
+        </p>
+
+        <a href="#upload" class="btn">Get Started</a>
+
+    </section>
+
+    <!-- Features -->
+    <section class="container" id="features">
+
+        <div class="card">
+
+            <h2>Our Features</h2>
+
+            <br>
+
+            <h3>Resume Analysis</h3>
+            <p>Analyze your resume and identify important skills.</p>
+
+            <br>
+
+            <h3>Job Matching</h3>
+            <p>Find suitable job opportunities based on your qualifications.</p>
+
+            <br>
+
+            <h3>Skill Assessment</h3>
+            <p>Understand your skills and identify areas for improvement.</p>
+
+        </div>
+
+        <!-- Resume Upload -->
+        <div class="card" id="upload">
+
+            <h2>Upload Your Resume</h2>
+
+            <form action="/analyze" method="POST" enctype="multipart/form-data">
+
+                <input
+                    type="file"
+                    id="resumeFile"
+                    name="resume"
+                    accept=".pdf,.doc,.docx"
+                    required
+                >
+
+                <button type="submit" class="btn">
+                    Analyze Resume
+                </button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+    <!-- Footer -->
+    <footer>
+
+        <p>
+            © 2026 ResumeIQ | Smart Resume Analysis Platform
+        </p>
+
+    </footer>
+
+</body>
+</html>
